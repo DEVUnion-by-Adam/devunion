@@ -1,39 +1,21 @@
-# DEVUnion Website
+# Marta's Blumenladen — Kundendemo
 
-The official DEVUnion website: modern web development, digital solutions, and open collaboration.
+Eine hochwertige, responsive Beispielwebsite für einen fiktiven Blumenladen. Diese Website demonstriert die Leistungen von **DEVUnion Services**.
 
-**United by code. Built together.**
-
-## Live website
-
+## Demo
 https://devunion.pntr.dev
 
-## What the website represents
+## Enthalten
+- Editoriales Design mit floraler Bildsprache
+- Responsive Navigation und mobile Layouts
+- Bereiche für Sträuße, Sortiment, Inhaberin und Kontakt
+- Eigenes Blumenladen-Branding und Favicon
+- Großes grafisches DEVUnion-Banner mit dem offiziellen Organisations-Branding
+- Sichtbarer Attribution-Vermerk im Footer
 
-- **DEVUnion Services** — professional, responsive websites and individual digital solutions.
-- **DEVUnion Open Community** — open-source projects, shared knowledge, and collaboration.
+## DEVUnion Banner
+Die Seite lädt das gemeinsame Banner-Script aus [DEVUnion Banner](https://github.com/DEVUnion-by-Adam/devunion-banner). Das Script zeigt das offizielle DEVUnion-Branding als Grafik und kann auch auf weiteren Kundenwebsites eingebunden werden.
 
-## Banner attribution
+Die im Kontaktbereich aufgeführten Geschäftsangaben sind fiktiv und dienen ausschließlich der Gestaltungsvorschau.
 
-The site loads the original DEVUnion attribution banner from the shared `devunion-banner` repository. The banner is placed directly below the main heading and uses the same script intended for licensed customer websites.
-
-The footer also contains the attribution notice and links to the [DEVUnion Attribution License](https://github.com/DEVUnion-by-Adam/devunion-banner/blob/main/LICENSE).
-
-## Project structure
-
-- `index.html` — website content, navigation, services, and attribution
-- `styles.css` — responsive visual system
-- `script.js` — mobile navigation and scroll interactions
-- `assets/devunion-mark.svg` — DEVUnion brand mark
-- `assets/devunion-services.svg` — Services illustration
-- `assets/devunion-community.svg` — Open Community illustration
-- `favicon.svg` — browser icon
-
-## Design
-
-- Light interface with a blue and violet identity.
-- Responsive layouts for desktop and mobile.
-- Editorial typography, custom CSS visuals, and restrained motion.
-- No framework or package installation required.
-
-**United by code. Built together.**
+**DEVUnion Services — United by code. Built together.**
