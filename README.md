@@ -1,23 +1,35 @@
 # DEVUnion Website
 
-The official DEVUnion website, built as a lightweight, responsive static site.
+The official website of DEVUnion.
+
+**United by code. Built together.**
 
 ## Run locally
 
-Open `index.html` in a browser. No build step or package installation is required.
+Open `index.html` in a browser. No build step, package installation, or framework is required.
 
 ## Deploy with GitHub Pages
 
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select `main` and the `/ (root)` folder, then save.
-4. GitHub Pages will publish the site at `https://devunion-by-adam.github.io/devunion/` once deployment finishes.
+1. Open **Settings → Pages** in this repository.
+2. Select **Deploy from a branch**.
+3. Choose `main` and `/ (root)`.
+4. Save. The website will be published at:
+
+   https://devunion-by-adam.github.io/devunion/
+
+## Project structure
+
+- `index.html` — website content and page structure
+- `styles.css` — responsive visual system
+- `script.js` — mobile navigation and scroll reveals
+- `assets/devunion-mark.svg` — DEVUnion brand mark
+- `favicon.svg` — browser icon
 
 ## Design
 
-- Light, blue-forward visual identity with a dark frame for the official organization avatar.
-- Responsive navigation and mobile layout.
-- Subtle motion, scroll reveals, and reduced-motion support.
-- Plain HTML, CSS, and JavaScript. No dependencies or build tools.
+- Light, blue-forward visual identity.
+- Editorial typography and restrained motion.
+- Responsive layout for desktop and mobile.
+- No framework, dependencies, trackers, or cookie banner.
 
 **United by code. Built together.**
