@@ -3,96 +3,141 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="DEVUnion ist eine unabhängige Initiative für moderne Webentwicklung, digitale Lösungen und offene Zusammenarbeit.">
-  <meta property="og:title" content="DEVUnion — United by code. Built together.">
-  <meta property="og:description" content="Moderne Webentwicklung. Offene Zusammenarbeit. Sinnvolle digitale Lösungen.">
+  <meta name="theme-color" content="#f7f9fd">
+  <meta name="description" content="DEVUnion entwickelt moderne Websites und digitale Lösungen. Unabhängig, kollaborativ und mit Fokus auf durchdachte Umsetzung.">
+  <meta property="og:title" content="DEVUnion — Digital, built together.">
+  <meta property="og:description" content="Moderne Webentwicklung. Individuelle digitale Lösungen. Offene Zusammenarbeit.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://devunion.pntr.dev/assets/devunion-services.svg">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
-  <title>DEVUnion — United by code. Built together.</title>
+  <title>DEVUnion — Digital, built together.</title>
 </head>
 <body>
+  <div class="announcement"><span class="announcement-dot"></span> INDEPENDENT DIGITAL INITIATIVE <span class="announcement-divider">/</span> WEB DEVELOPMENT & OPEN COLLABORATION</div>
   <header class="site-header">
     <div class="nav-shell">
       <a class="brand" href="#top" aria-label="DEVUnion Startseite">
-        <img src="./assets/devunion-mark.svg" width="36" height="36" alt="">
-        <span>DEVUnion</span>
+        <img src="./assets/devunion-mark.svg" width="42" height="42" alt="DEVUnion Logo">
+        <span class="brand-word">DEV<span>Union</span><small>UNITED BY CODE. BUILT TOGETHER.</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen"><span></span><span></span></button>
       <nav id="primary-nav" class="primary-nav" aria-label="Hauptnavigation">
-        <a href="#about">Über uns</a>
-        <a href="#work">Was wir tun</a>
-        <a href="#principles">Prinzipien</a>
+        <a href="#services">Services</a>
+        <a href="#community">Community</a>
+        <a href="#approach">Arbeitsweise</a>
         <a class="nav-cta" href="https://github.com/DEVUnion-by-Adam" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
+
   <main id="top">
     <section class="hero section-shell">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Independent digital initiative</p>
-        <h1>Ideas are good.<br><span>Building them is better.</span></h1>
-        <p class="hero-lead">DEVUnion verbindet moderne Webentwicklung mit offener Zusammenarbeit. Wir entwickeln digitale Lösungen und schaffen Raum für Menschen, die gemeinsam etwas aufbauen wollen.</p>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> IDEAS INTO DIGITAL REALITY</p>
+        <h1>Wir entwickeln<br><span>digitale Möglichkeiten.</span></h1>
+        <div id="devunion-banner-slot" class="banner-slot" aria-label="DEVUnion Website-Kennzeichnung"></div>
+        <p class="hero-lead">Von starken Websites bis zu individuellen digitalen Lösungen: DEVUnion verbindet durchdachte Entwicklung mit offenem Denken. Klar im Design. Sauber im Code. Gebaut für echte Ideen.</p>
         <div class="hero-actions">
-          <a class="button button-dark" href="#work">Was wir machen <span aria-hidden="true">↘</span></a>
-          <a class="text-link" href="https://github.com/DEVUnion-by-Adam" target="_blank" rel="noopener noreferrer">GitHub ansehen <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="#services">Unsere Leistungen <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="https://github.com/DEVUnion-by-Adam" target="_blank" rel="noopener noreferrer">Projekte entdecken <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-proof"><span class="proof-line"></span><span>INDEPENDENT BY NATURE</span><span>BUILT WITH PURPOSE</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Abstrakte Darstellung der DEVUnion Entwicklungsarbeit">
+        <div class="visual-glow"></div>
+        <div class="visual-grid"></div>
+        <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+        <div class="visual-connector connector-a"></div><div class="visual-connector connector-b"></div>
+        <div class="visual-node node-a"><span>WEB</span></div>
+        <div class="visual-node node-b"><span>IDEAS</span></div>
+        <div class="visual-node node-c"><span>CODE</span></div>
+        <div class="visual-core"><img src="./assets/devunion-mark.svg" width="62" height="62" alt=""><strong>DEV<span>Union</span></strong><small>BUILDING WHAT'S NEXT</small></div>
+        <div class="visual-card card-code"><span class="window-dots"><i></i><i></i><i></i></span><code><b>const</b> idea = <em>"possible"</em>;</code><code><b>build</b>(idea);</code><span class="card-status"><i></i> READY TO BUILD</span></div>
+        <div class="visual-card card-live"><span class="live-label">DIGITAL / 001</span><strong>From concept<br>to creation.</strong><span class="live-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <span class="visual-index">DEVUNION SYSTEM / 01</span>
+      </div>
+      <div class="hero-bottom"><span>01 — WEB DEVELOPMENT</span><span>02 — DIGITAL SOLUTIONS</span><span>03 — OPEN COLLABORATION</span></div>
+    </section>
+
+    <section class="intro-section">
+      <div class="section-shell intro-grid">
+        <p class="section-index">01 / WHO WE ARE</p>
+        <div class="intro-copy"><h2>Unabhängig im Denken.<br><span>Gemeinsam im Machen.</span></h2><p>DEVUnion ist eine unabhängige Initiative für moderne Webentwicklung, digitale Lösungen und offene Zusammenarbeit. Wir machen aus Ideen funktionierende digitale Produkte und schaffen gleichzeitig Raum für Menschen, die voneinander lernen und gemeinsam Projekte voranbringen wollen.</p></div>
+        <div class="intro-stat"><strong>01</strong><span>INITIATIVE<br>MIT ZWEI SEITEN</span></div>
+      </div>
+    </section>
+
+    <section class="services-section section-shell" id="services">
+      <div class="section-heading">
+        <div><p class="section-index">02 / WHAT WE BUILD</p><h2>Unsere Arbeit.<br><span>Deine Möglichkeiten.</span></h2></div>
+        <p class="section-aside">Zwei Bereiche, ein Anspruch: Dinge entwickeln, die durchdacht sind und wirklich etwas bewegen.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card service-primary">
+          <div class="service-top"><span>01 / PROFESSIONAL DEVELOPMENT</span><span class="service-arrow">↗</span></div>
+          <img class="service-art" src="./assets/devunion-services.svg" alt="Illustration einer modernen Website und digitaler Entwicklung" loading="lazy">
+          <div class="service-body"><p class="card-kicker">DEVUNION SERVICES</p><h3>Deine Idee.<br>Unsere Entwicklung.</h3><p>Professionelle Webentwicklung für Unternehmen, Organisationen und persönliche Projekte. Wir gestalten und entwickeln moderne Websites, die auf allen Geräten funktionieren und einen klaren Zweck erfüllen.</p>
+            <ul class="feature-list"><li>Individuelle, responsive Websites</li><li>Moderne Benutzeroberflächen</li><li>Funktionale digitale Lösungen</li><li>Umsetzung von Konzept bis Launch</li></ul>
+            <a class="card-link" href="mailto:hello@devunion.pntr.dev">Projekt besprechen <span>↗</span></a>
+          </div>
+        </article>
+        <article class="service-card service-secondary" id="community">
+          <div class="service-top"><span>02 / OPEN COLLABORATION</span><span class="service-arrow">↗</span></div>
+          <img class="service-art" src="./assets/devunion-community.svg" alt="Illustration vernetzter Menschen und gemeinsamer Projekte" loading="lazy">
+          <div class="service-body"><p class="card-kicker">DEVUNION OPEN COMMUNITY</p><h3>Offen für Ideen.<br>Offen fürs Mitmachen.</h3><p>Ein offener Raum für Entwickler, Kreative, Lernende und neugierige Menschen. Wissen teilen, gemeinsam experimentieren und Projekte Schritt für Schritt besser machen.</p>
+            <ul class="feature-list"><li>Open-Source-Projekte und Ressourcen</li><li>Austausch und Zusammenarbeit</li><li>Wissen teilen und voneinander lernen</li><li>Gemeinsam Neues entwickeln</li></ul>
+            <a class="card-link" href="https://github.com/DEVUnion-by-Adam" target="_blank" rel="noopener noreferrer">Community auf GitHub <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="approach-section" id="approach">
+      <div class="section-shell approach-inner">
+        <div class="approach-heading"><p class="section-index">03 / HOW WE WORK</p><h2>Gute Arbeit ist<br><span>kein Zufall.</span></h2><p>Wir verbinden Neugier mit Struktur und Kreativität mit sauberer Umsetzung.</p></div>
+        <div class="approach-list">
+          <article><span>01</span><div><h3>Verstehen</h3><p>Wir beginnen mit der Idee, dem Ziel und dem tatsächlichen Bedarf.</p></div><b>DISCOVER</b></article>
+          <article><span>02</span><div><h3>Entwerfen</h3><p>Aus Anforderungen wird ein klares Konzept mit sinnvoller Struktur.</p></div><b>DESIGN</b></article>
+          <article><span>03</span><div><h3>Entwickeln</h3><p>Wir setzen um, testen und verfeinern jedes wichtige Detail.</p></div><b>BUILD</b></article>
+          <article><span>04</span><div><h3>Weiterdenken</h3><p>Ein Launch ist ein Anfang. Gute digitale Produkte entwickeln sich weiter.</p></div><b>EVOLVE</b></article>
         </div>
       </div>
-      <div class="hero-art reveal" aria-label="Abstrakte Darstellung verbundener digitaler Elemente">
-        <div class="art-grid"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <div class="art-core"><img src="./assets/devunion-mark.svg" alt="" width="76" height="76"><span>DEV<br>UNION</span></div>
-        <span class="art-node node-a"></span><span class="art-node node-b"></span><span class="art-node node-c"></span>
-        <span class="art-caption">01 / CONNECTED BY IDEAS</span>
-      </div>
-      <div class="hero-bottom"><span>WEB DEVELOPMENT</span><span>OPEN COLLABORATION</span><span>BUILT WITH PURPOSE</span></div>
     </section>
-    <section class="intro-section" id="about">
-      <div class="section-shell intro-grid reveal">
-        <p class="section-index">01 / ABOUT DEVUNION</p>
-        <div><h2>Eine Initiative.<br><span>Viele Möglichkeiten.</span></h2><p class="body-copy">DEVUnion ist eine unabhängige Initiative für moderne Webentwicklung, digitale Lösungen und offene Zusammenarbeit. Wir glauben an gute Ideen, saubere Umsetzung und daran, dass gemeinsames Bauen bessere Ergebnisse hervorbringt.</p></div>
+
+    <section class="principles-section section-shell">
+      <div class="principles-heading"><p class="section-index">04 / OUR PRINCIPLES</p><h2>Was uns antreibt.</h2></div>
+      <div class="principles-grid">
+        <article><span>01</span><h3>Open by default</h3><p>Ideen teilen und nützliche Arbeit zugänglich machen.</p></article>
+        <article><span>02</span><h3>Built together</h3><p>Bessere Dinge entstehen durch Zusammenarbeit.</p></article>
+        <article><span>03</span><h3>Always learning</h3><p>Neugier und Fortschritt gehören zum Prozess.</p></article>
+        <article><span>04</span><h3>Purposeful work</h3><p>Digitale Lösungen sollen echte Probleme lösen.</p></article>
       </div>
     </section>
-    <section class="work-section section-shell" id="work">
-      <div class="section-heading reveal"><p class="section-index">02 / WHAT WE DO</p><h2>Zwei Bereiche.<br><span>Eine gemeinsame Richtung.</span></h2></div>
-      <div class="work-grid">
-        <article class="work-card services-card reveal">
-          <div class="card-top"><span>01</span><span class="card-arrow">↗</span></div>
-          <div class="card-graphic graphic-services"><div class="browser-frame"><div class="browser-top"><i></i><i></i><i></i></div><div class="browser-lines"><b></b><i></i><i></i><em></em></div></div></div>
-          <p class="card-label">DEVELOPMENT</p><h3>DEVUnion Services</h3>
-          <p>Professionelle Webentwicklung für Unternehmen, Organisationen und persönliche Projekte. Von der ersten Idee bis zur fertigen Website.</p>
-          <ul><li>Moderne, responsive Websites</li><li>Individuelle digitale Lösungen</li><li>Durchdachtes Design und Umsetzung</li></ul>
-        </article>
-        <article class="work-card community-card reveal">
-          <div class="card-top"><span>02</span><span class="card-arrow">↗</span></div>
-          <div class="card-graphic graphic-community"><div class="network"><i></i><i></i><i></i><i></i><b></b></div></div>
-          <p class="card-label">COLLABORATION</p><h3>DEVUnion Open Community</h3>
-          <p>Ein offener Raum für Entwickler, Kreative, Lernende und neugierige Menschen, die Wissen teilen und gemeinsam Projekte voranbringen.</p>
-          <ul><li>Open-Source-Projekte und Ressourcen</li><li>Zusammenarbeit und Austausch</li><li>Lernen durch Bauen und Mitwirken</li></ul>
-        </article>
-      </div>
-    </section>
-    <section class="principles-section" id="principles">
-      <div class="section-shell principles-inner">
-        <div class="section-heading reveal"><p class="section-index">03 / OUR APPROACH</p><h2>Was uns antreibt.</h2></div>
-        <div class="principles-list">
-          <article class="principle reveal"><span>01</span><div><h3>Open by default</h3><p>Ideen teilen. Nützliches zugänglich machen.</p></div></article>
-          <article class="principle reveal"><span>02</span><div><h3>Built together</h3><p>Zusammenarbeit bringt bessere Dinge hervor.</p></div></article>
-          <article class="principle reveal"><span>03</span><div><h3>Always learning</h3><p>Neugier, Experimente und Fortschritt gehören dazu.</p></div></article>
-          <article class="principle reveal"><span>04</span><div><h3>Purposeful work</h3><p>Digitale Lösungen sollen echte Probleme lösen.</p></div></article>
-        </div>
-      </div>
-    </section>
-    <section class="closing-section section-shell reveal">
-      <p class="section-index">04 / GET INVOLVED</p><h2>Good things happen<br><span>when we build together.</span></h2>
-      <p>Entdecke unsere Projekte, verfolge die Entwicklung oder bring eigene Ideen ein.</p>
-      <a class="button button-dark" href="https://github.com/DEVUnion-by-Adam" target="_blank" rel="noopener noreferrer">DEVUnion auf GitHub <span aria-hidden="true">↗</span></a>
+
+    <section class="closing-section section-shell">
+      <div class="closing-orb orb-one"></div><div class="closing-orb orb-two"></div>
+      <p class="section-index">05 / LET'S BUILD</p>
+      <h2>Die nächste gute Idee<br><span>könnte deine sein.</span></h2>
+      <p>Du hast ein Projekt, möchtest mitwirken oder willst einfach sehen, woran wir arbeiten? Dann lass uns anfangen.</p>
+      <div class="closing-actions"><a class="button button-light" href="https://github.com/DEVUnion-by-Adam" target="_blank" rel="noopener noreferrer">DEVUnion entdecken <span>↗</span></a><a class="closing-mail" href="mailto:hello@devunion.pntr.dev">Kontakt aufnehmen</a></div>
+      <div class="closing-signature"><img src="./assets/devunion-mark.svg" width="30" height="30" alt=""><span>DEVUnion</span><small>UNITED BY CODE. BUILT TOGETHER.</small></div>
     </section>
   </main>
+
   <footer class="site-footer">
-    <div class="section-shell footer-top"><a class="brand" href="#top"><img src="./assets/devunion-mark.svg" width="32" height="32" alt=""><span>DEVUnion</span></a><p>United by code. Built together.</p><a href="https://github.com/DEVUnion-by-Adam" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-    <div class="section-shell footer-bottom"><span>Independent. Collaborative. Built with purpose.</span><span>© <span id="year"></span> DEVUnion</span></div>
+    <div class="section-shell footer-main">
+      <div class="footer-brand"><a class="brand brand-footer" href="#top"><img src="./assets/devunion-mark.svg" width="42" height="42" alt="DEVUnion Logo"><span class="brand-word">DEV<span>Union</span><small>UNITED BY CODE. BUILT TOGETHER.</small></span></a><p>Independent. Collaborative.<br>Built with purpose.</p></div>
+      <div class="footer-links"><div><strong>EXPLORE</strong><a href="#services">Services</a><a href="#community">Open Community</a><a href="#approach">Arbeitsweise</a></div><div><strong>CONNECT</strong><a href="https://github.com/DEVUnion-by-Adam" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:hello@devunion.pntr.dev">E-Mail</a></div></div>
+    </div>
+    <div class="section-shell footer-attribution"><div class="attribution-mark">DU</div><p><strong>DEVUnion Attribution Notice</strong><br>Die sichtbare Kennzeichnung „Built with DEVUnion“ ist Bestandteil der DEVUnion Attribution License für lizenzierte öffentliche Produktiv-Websites. Sie darf ohne vorherige schriftliche Genehmigung nicht entfernt, versteckt, deaktiviert oder unkenntlich gemacht werden. Ein Verstoß kann Lizenz- oder Vertragsbedingungen verletzen.</p><a href="https://github.com/DEVUnion-by-Adam/devunion-banner/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenzbedingungen ansehen ↗</a></div>
+    <div class="section-shell footer-bottom"><span>© <span id="year"></span> DEVUnion. All rights reserved.</span><span>UNITED BY CODE. BUILT TOGETHER.</span></div>
   </footer>
+
   <script src="./script.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/banner.js" data-label="Built with DEVUnion" data-placement="inline" data-container="#devunion-banner-slot"></script>
 </body>
 </html>
