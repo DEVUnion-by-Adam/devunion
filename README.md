@@ -1,35 +1,39 @@
 # DEVUnion Website
 
-The official website of DEVUnion.
+The official DEVUnion website: modern web development, digital solutions, and open collaboration.
 
 **United by code. Built together.**
 
-## Run locally
+## Live website
 
-Open `index.html` in a browser. No build step, package installation, or framework is required.
+https://devunion.pntr.dev
 
-## Deploy with GitHub Pages
+## What the website represents
 
-1. Open **Settings → Pages** in this repository.
-2. Select **Deploy from a branch**.
-3. Choose `main` and `/ (root)`.
-4. Save. The website will be published at:
+- **DEVUnion Services** — professional, responsive websites and individual digital solutions.
+- **DEVUnion Open Community** — open-source projects, shared knowledge, and collaboration.
 
-   https://devunion-by-adam.github.io/devunion/
+## Banner attribution
+
+The site loads the original DEVUnion attribution banner from the shared `devunion-banner` repository. The banner is placed directly below the main heading and uses the same script intended for licensed customer websites.
+
+The footer also contains the attribution notice and links to the [DEVUnion Attribution License](https://github.com/DEVUnion-by-Adam/devunion-banner/blob/main/LICENSE).
 
 ## Project structure
 
-- `index.html` — website content and page structure
+- `index.html` — website content, navigation, services, and attribution
 - `styles.css` — responsive visual system
-- `script.js` — mobile navigation and scroll reveals
+- `script.js` — mobile navigation and scroll interactions
 - `assets/devunion-mark.svg` — DEVUnion brand mark
+- `assets/devunion-services.svg` — Services illustration
+- `assets/devunion-community.svg` — Open Community illustration
 - `favicon.svg` — browser icon
 
 ## Design
 
-- Light, blue-forward visual identity.
-- Editorial typography and restrained motion.
-- Responsive layout for desktop and mobile.
-- No framework, dependencies, trackers, or cookie banner.
+- Light interface with a blue and violet identity.
+- Responsive layouts for desktop and mobile.
+- Editorial typography, custom CSS visuals, and restrained motion.
+- No framework or package installation required.
 
 **United by code. Built together.**
