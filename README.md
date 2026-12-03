@@ -1,21 +1,21 @@
-# Marta's Blumenladen — Kundendemo
+# Studio Linde — Kundenseite
 
-Eine hochwertige, responsive Beispielwebsite für einen fiktiven Blumenladen. Diese Website demonstriert die Leistungen von **DEVUnion Services**.
+Eine eigenständige, responsive Beispielwebsite für einen fiktiven Friseursalon. Die Website ist bewusst als normale Kundenseite gestaltet und nicht als DEVUnion-Demo- oder Unternehmenswebsite.
 
 ## Demo
 https://devunion.pntr.dev
 
 ## Enthalten
-- Editoriales Design mit floraler Bildsprache
+- Eigenständiges Branding für Studio Linde
+- Salon-Fotografie und redaktionelles Layout
 - Responsive Navigation und mobile Layouts
-- Bereiche für Sträuße, Sortiment, Inhaberin und Kontakt
-- Eigenes Blumenladen-Branding und Favicon
-- Großes grafisches DEVUnion-Banner mit dem offiziellen Organisations-Branding
-- Sichtbarer Attribution-Vermerk im Footer
+- Leistungsübersicht, Teamvorstellung und Kontaktbereich
+- Sichtbarer Entwickler-Credit mit offiziellem DEVUnion-Branding
+- Footer mit Attribution-Hinweis
 
-## DEVUnion Banner
-Die Seite lädt das gemeinsame Banner-Script aus [DEVUnion Banner](https://github.com/DEVUnion-by-Adam/devunion-banner). Das Script zeigt das offizielle DEVUnion-Branding als Grafik und kann auch auf weiteren Kundenwebsites eingebunden werden.
+## DEVUnion-Credit
+Die Seite lädt das gemeinsame Banner-Script aus [DEVUnion Banner](https://github.com/DEVUnion-by-Adam/devunion-banner). Das Banner zeigt die offizielle DEVUnion-Brandgrafik und erklärt eindeutig: „Diese Website wurde entwickelt von DEVUnion.“
 
-Die im Kontaktbereich aufgeführten Geschäftsangaben sind fiktiv und dienen ausschließlich der Gestaltungsvorschau.
+Die im Kontaktbereich aufgeführten Geschäftsangaben sind fiktive Beispieldaten.
 
 **DEVUnion Services — United by code. Built together.**
