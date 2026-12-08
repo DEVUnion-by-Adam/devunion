@@ -167,3 +167,19 @@ h1 em,h2 em{color:var(--blue)}
  .footer-nav{gap:45px}
 }
 @media(max-width:370px){.hero h1{font-size:40px}.hero-art{height:310px}.float-code code{font-size:8px}}
+
+
+/* Final hero artwork: one deliberate composition, no floating mock UI */
+.hero-art{isolation:isolate}
+.art-card{width:286px;min-height:320px;padding:27px 28px}
+.art-card-head{font-size:7px;letter-spacing:.14em}
+.art-logo{display:block;width:82px;height:82px;flex:0 0 82px;object-fit:contain;object-position:center;aspect-ratio:1;border-radius:9px;background:#050505;margin:38px 0 22px;box-shadow:none}
+.art-card>strong{font-size:30px;line-height:1.08;letter-spacing:-.07em}
+.art-card>small{font-size:6px;letter-spacing:.16em}
+.art-caption{left:20px;bottom:16px}
+@media(max-width:700px){
+ .art-card{width:230px;min-height:270px;padding:20px}
+ .art-logo{width:68px;height:68px;flex-basis:68px;margin:29px 0 17px}
+ .art-card>strong{font-size:25px}
+ .art-caption{left:12px;bottom:11px;font-size:6px}
+}
