@@ -200,3 +200,107 @@ img{display:block;max-width:100%}
 }
 @media(max-width:360px){.hero h1{font-size:37px}.hero-art{width:36%;height:218px;top:160px}.hero-lead{max-width:61%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* Subtle animated mesh watermark — calm motion, never competing with content */
+body{position:relative;background:#fff;isolation:isolate}
+body:before{content:"";position:fixed;inset:-7%;z-index:-1;pointer-events:none;background:url("./assets/mesh-watermark.svg") center center/ min(1500px,125vw) auto no-repeat;opacity:.34;transform:translate3d(0,0,0) scale(1.02);animation:mesh-drift 34s ease-in-out infinite alternate;will-change:transform,background-position}
+@keyframes mesh-drift{0%{transform:translate3d(-1.2%,.5%,0) scale(1.02);background-position:48% 48%}50%{transform:translate3d(.8%,-.7%,0) scale(1.055);background-position:52% 50%}100%{transform:translate3d(1.5%,1%,0) scale(1.08);background-position:54% 53%}}
+/* Larger, more confident editorial scale */
+:root{--max:1240px}
+.section-shell,.nav-shell{width:min(var(--max),calc(100% - 96px))}
+.hero{min-height:760px;grid-template-columns:1.04fr .96fr;gap:72px;padding-top:100px;padding-bottom:104px}
+.hero-copy{max-width:680px}
+.hero h1{max-width:760px;font-size:clamp(64px,7.2vw,104px);line-height:.96;letter-spacing:-.09em;margin-bottom:29px}
+.hero-lead{max-width:540px;font-size:16px;line-height:1.85}
+.eyebrow{font-size:9px;letter-spacing:.2em;margin-bottom:29px}
+.hero-art{height:500px;background:rgba(241,245,251,.78);border-color:#dce7f4}
+.art-wash{width:390px;height:390px;background:#e6f0fc}
+.art-grid{background-size:34px 34px;opacity:.65}
+.art-card{width:300px;min-height:330px;padding:27px 28px}
+.art-logo{width:78px;height:78px;flex-basis:78px;margin:31px 0 22px}
+.art-card>strong{font-size:32px}
+.art-card-head{font-size:7px}
+.art-card>small{font-size:7px}
+.art-label{height:31px;font-size:7px}
+.art-caption{font-size:7px}
+.hero-bottom{font-size:8px;gap:48px;padding:17px 0}
+.about{padding-top:110px;padding-bottom:118px;gap:55px}
+.about-content h2,.section-top h2,.approach-intro h2,.closing h2{font-size:clamp(48px,5vw,68px)}
+.about-content>p{font-size:14px;line-height:2}
+.services{padding-top:105px;padding-bottom:125px}
+.section-top{margin-bottom:45px}
+.section-top>p{font-size:13px;max-width:360px}
+.service-grid{gap:26px}
+.service-visual{height:230px}
+.service-copy{padding:30px 32px 32px}
+.service-copy h3{font-size:32px}
+.service-copy>p:not(.kicker){font-size:12px}
+.service-copy ul{font-size:10px;gap:9px 14px}
+.kicker{font-size:8px}
+.card-link{font-size:9px}
+.approach{padding:110px 0}
+.approach-inner{gap:110px}
+.approach-intro>p{font-size:13px}
+.steps article{padding:22px 0}
+.steps h3{font-size:17px}
+.steps p{font-size:11px}
+.principles{padding-top:115px;padding-bottom:120px;gap:55px}
+.principle-grid article{min-height:150px;padding:22px 24px}
+.principle-grid h3{font-size:17px}
+.principle-grid p{font-size:11px}
+.closing{padding:68px 76px;margin-bottom:90px}
+.closing-content>p{font-size:12px}
+.footer{padding-top:56px}
+.footer-top{padding-bottom:42px}
+@media(max-width:850px){
+ .section-shell,.nav-shell{width:calc(100% - 52px)}
+ .hero{min-height:650px;gap:34px}
+ .hero h1{font-size:clamp(52px,7.2vw,76px)}
+ .hero-art{height:390px}
+ .about{padding-top:82px;padding-bottom:88px;gap:32px}
+ .service-visual{height:180px}
+ .approach-inner{gap:48px}
+}
+@media(max-width:620px){
+ .section-shell,.nav-shell{width:calc(100% - 38px)}
+ body:before{inset:-10%;background-size:190% auto;background-position:58% 10%;opacity:.27;animation-duration:42s}
+ .hero{min-height:0;padding-top:60px;padding-bottom:24px}
+ .hero h1{max-width:100%;font-size:clamp(46px,12vw,64px);line-height:.98;margin-bottom:20px}
+ .hero-lead{max-width:100%;font-size:13px;line-height:1.8}
+ .eyebrow{font-size:7px;margin-bottom:20px}
+ .hero-art{position:relative;top:auto;right:auto;width:100%;height:330px;margin-top:35px}
+ .art-card{width:245px;min-height:270px;padding:20px}
+ .art-logo{width:65px;height:65px;flex-basis:65px;margin:24px 0 17px}
+ .art-card>strong{font-size:25px}
+ .art-label{height:22px;font-size:5px}
+ .art-card-head{font-size:5px}
+ .art-card>small{font-size:5px}
+ .art-caption{font-size:5px}
+ .hero-bottom{margin-top:22px;font-size:6px;gap:10px 18px}
+ .about{padding-top:68px;padding-bottom:72px}
+ .about-content h2,.section-top h2{font-size:clamp(37px,9vw,48px)}
+ .about-content>p{font-size:11px}
+ .services{padding-top:68px;padding-bottom:76px}
+ .section-top>p{font-size:10px}
+ .service-visual{height:160px}
+ .service-copy{padding:22px 19px}
+ .service-copy h3{font-size:27px}
+ .service-copy>p:not(.kicker){font-size:10px}
+ .service-copy ul{font-size:8px}
+ .approach{padding:72px 0}
+ .approach-inner{gap:30px}
+ .approach-intro h2{font-size:clamp(43px,10vw,54px)}
+ .approach-intro>p{font-size:10px}
+ .steps h3{font-size:13px}
+ .steps p{font-size:9px}
+ .principles{padding-top:72px;padding-bottom:76px}
+ .principles-content h2{font-size:40px}
+ .principle-grid article{min-height:118px;padding:14px}
+ .principle-grid h3{font-size:13px}
+ .principle-grid p{font-size:8px}
+ .closing{padding:42px 23px 92px}
+ .closing h2{font-size:clamp(38px,9.5vw,50px)}
+ .closing-content>p{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){body:before{animation:none;transform:none}}
