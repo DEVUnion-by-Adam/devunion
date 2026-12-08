@@ -15,8 +15,16 @@
   }
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
-  const items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealTargets = document.querySelectorAll(
+    ".hero-copy, .hero-art, .about-content, .service-card, .approach-intro, .steps article, .principle-grid article, .closing-content"
+  );
+  revealTargets.forEach((item, index) => {
+    item.classList.add("reveal");
+    item.style.setProperty("--reveal-delay", (index % 4) * 90 + "ms");
+  });
+  if (!reduceMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -24,9 +32,23 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    items.forEach((item) => observer.observe(item));
+    }, { threshold: 0.13, rootMargin: "0px 0px -35px 0px" });
+    revealTargets.forEach((item) => observer.observe(item));
   } else {
-    items.forEach((item) => item.classList.add("is-visible"));
+    revealTargets.forEach((item) => item.classList.add("is-visible"));
+  }
+
+  if (!reduceMotion && window.matchMedia("(pointer:fine)").matches) {
+    const art = document.querySelector(".hero-art");
+    const card = document.querySelector(".art-main");
+    if (art && card) {
+      art.addEventListener("pointermove", (event) => {
+        const rect = art.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        card.style.transform = `translate3d(${x * 12}px,${y * 10}px,0) rotateX(${-y * 2}deg) rotateY(${x * 2}deg)`;
+      });
+      art.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    }
   }
 })();
