@@ -102,3 +102,18 @@ body{position:relative;isolation:isolate}.ambient-mesh{z-index:0}.topline,.site-
  .hero-visual:before,.visual-orbit,.visual-window:after,.window-content img,.window-lines i:first-child,.dark-band:before,.closing:after{animation:none!important}
  .feature-card,.detail-visual,.community-visual{transform:none!important;transition:none!important}
 }
+
+
+/* Stability patch: keep the animated network in the background, but avoid
+   scroll-triggered transforms and pointer-driven layout movement. */
+html{overflow-x:clip}
+body{overflow-x:clip}
+.ambient-mesh{position:fixed!important;inset:0!important;transform:none!important;will-change:auto!important}
+.network-canvas{position:absolute!important;inset:0!important;transform:none!important}
+.reveal,.reveal.visible{opacity:1!important;transform:none!important;transition:none!important}
+.feature-card,.detail-visual,.community-visual,.visual-window{--pointer-x:0px!important;--pointer-y:0px!important}
+.feature-card,.detail-visual,.community-visual{transform:none!important;transition:box-shadow .35s,border-color .35s!important}
+.visual-window{transform:none!important;transition:box-shadow .4s!important}
+@media(max-width:900px){
+ .ambient-mesh{position:fixed!important}
+}
