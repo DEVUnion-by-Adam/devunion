@@ -41,25 +41,6 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const targets = document.querySelectorAll(
-    ".hero-copy,.hero-visual,.intro-grid,.feature-card,.dark-grid,.detail-row,.community-content>div,.about-story>div,.contact-aside,.contact-form,.closing"
-  );
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: .12 });
-    targets.forEach((element) => {
-      element.classList.add("reveal");
-      observer.observe(element);
-    });
-  } else {
-    targets.forEach((element) => element.classList.add("visible"));
-  }
 
   const type = document.querySelector("#request-type");
   const dynamic = document.querySelector("#dynamic-fields");
@@ -161,23 +142,6 @@
         if (!document.hidden) requestAnimationFrame(draw);
       });
     }
-  }
-
-  // Subtle depth on visual cards; no forced movement on touch screens.
-  if (!reduceMotion && window.matchMedia("(pointer:fine)").matches) {
-    document.querySelectorAll(".feature-card,.detail-visual,.community-visual,.visual-window").forEach(card => {
-      card.addEventListener("pointermove", event => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - .5;
-        const y = (event.clientY - rect.top) / rect.height - .5;
-        card.style.setProperty("--pointer-x", (x * 9) + "px");
-        card.style.setProperty("--pointer-y", (y * 7) + "px");
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.setProperty("--pointer-x", "0px");
-        card.style.setProperty("--pointer-y", "0px");
-      });
-    });
   }
 
   // Thin reading progress indicator, useful on longer subpages.
