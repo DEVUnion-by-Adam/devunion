@@ -82,7 +82,7 @@
       const dpr = () => Math.min(window.devicePixelRatio || 1, 1.5);
       const resize = (initial = false) => {
         const nextWidth = Math.max(1, document.documentElement.clientWidth);
-        const nextHeight = Math.max(1, window.innerHeight);
+        const nextHeight = Math.max(1, mesh.clientHeight);
         width = nextWidth; height = nextHeight;
         canvas.width = Math.round(width * dpr());
         canvas.height = Math.round(height * dpr());
