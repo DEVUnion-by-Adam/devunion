@@ -67,7 +67,8 @@
     });
   }
 
-  // Living network watermark: lightweight, responsive canvas with gentle pointer response.
+  // Living network watermark. Preserve point positions across viewport resizes
+  // (mobile Safari can fire resize while its browser chrome expands/collapses).
   const mesh = document.querySelector(".ambient-mesh");
   if (mesh && !reduceMotion) {
     const canvas = document.createElement("canvas");
@@ -76,71 +77,67 @@
     mesh.prepend(canvas);
     const ctx = canvas.getContext("2d", { alpha: true });
     if (ctx) {
-      let width = 0, height = 0, points = [], frame = 0;
+      let width = 0, height = 0, points = [], raf = 0, running = false;
       const pointer = { x: -1000, y: -1000 };
-      const dpr = () => Math.min(window.devicePixelRatio || 1, 1.6);
-      const resize = () => {
-        width = window.innerWidth; height = window.innerHeight;
+      const dpr = () => Math.min(window.devicePixelRatio || 1, 1.5);
+      const resize = (initial = false) => {
+        const nextWidth = Math.max(1, document.documentElement.clientWidth);
+        const nextHeight = Math.max(1, window.innerHeight);
+        width = nextWidth; height = nextHeight;
         canvas.width = Math.round(width * dpr());
         canvas.height = Math.round(height * dpr());
-        canvas.style.width = width + "px"; canvas.style.height = height + "px";
+        canvas.style.width = "100%"; canvas.style.height = "100%";
         ctx.setTransform(dpr(), 0, 0, dpr(), 0, 0);
-        const count = Math.max(26, Math.min(72, Math.round(width * height / 18500)));
-        points = Array.from({ length: count }, (_, n) => ({
-          x: Math.random() * width, y: Math.random() * height,
-          vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
-          phase: Math.random() * Math.PI * 2, size: 1.2 + Math.random() * 1.7
-        }));
+        if (initial || !points.length) {
+          const count = Math.max(26, Math.min(64, Math.round(width * height / 22000)));
+          points = Array.from({ length: count }, () => ({
+            x: Math.random() * width, y: Math.random() * height,
+            vx: (Math.random() - .5) * .16, vy: (Math.random() - .5) * .16,
+            phase: Math.random() * Math.PI * 2, size: 1.2 + Math.random() * 1.5
+          }));
+        } else {
+          points.forEach(p => { p.x = Math.min(p.x, width); p.y = Math.min(p.y, height); });
+        }
       };
       const draw = () => {
-        frame++;
+        if (!running) return;
         ctx.clearRect(0, 0, width, height);
-        const maxDist = width < 700 ? 112 : 158;
+        const maxDist = width < 700 ? 108 : 150;
         for (let i = 0; i < points.length; i++) {
           const p = points[i];
-          p.x += p.vx; p.y += p.vy; p.phase += .012;
+          p.x += p.vx; p.y += p.vy; p.phase += .009;
           if (p.x < -15 || p.x > width + 15) p.vx *= -1;
           if (p.y < -15 || p.y > height + 15) p.vy *= -1;
           const dx = p.x - pointer.x, dy = p.y - pointer.y;
           const d = Math.hypot(dx, dy);
-          if (d < 150 && d > 0) {
-            p.x += dx / d * .12;
-            p.y += dy / d * .12;
-          }
+          if (d < 150 && d > 0) { p.x += dx / d * .08; p.y += dy / d * .08; }
           for (let j = i + 1; j < points.length; j++) {
             const q = points[j], dist = Math.hypot(p.x - q.x, p.y - q.y);
             if (dist < maxDist) {
-              const alpha = (1 - dist / maxDist) * .24;
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = "rgba(91,151,226," + alpha + ")";
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = "rgba(91,151,226," + ((1 - dist / maxDist) * .2) + ")";
               ctx.lineWidth = .7; ctx.stroke();
             }
           }
-          const pulse = .65 + Math.sin(p.phase) * .28;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * pulse, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(82,145,226," + (.24 + pulse * .32) + ")";
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * 3.8, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(116,174,239,.035)"; ctx.fill();
+          const pulse = .72 + Math.sin(p.phase) * .2;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size * pulse, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(82,145,226,.42)"; ctx.fill();
         }
-        if (frame % 2 === 0) requestAnimationFrame(draw);
-        else requestAnimationFrame(draw);
+        raf = requestAnimationFrame(draw);
       };
-      resize();
-      requestAnimationFrame(draw);
-      window.addEventListener("resize", resize, { passive: true });
+      const start = () => { if (!running) { running = true; raf = requestAnimationFrame(draw); } };
+      const stop = () => { running = false; cancelAnimationFrame(raf); };
+      resize(true); start();
+      let resizeTimer = 0;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => resize(false), 180);
+      }, { passive: true });
       window.addEventListener("pointermove", e => {
         pointer.x = e.clientX; pointer.y = e.clientY;
       }, { passive: true });
-      window.addEventListener("pointerleave", () => {
-        pointer.x = -1000; pointer.y = -1000;
-      }, { passive: true });
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) requestAnimationFrame(draw);
-      });
+      window.addEventListener("pointerleave", () => { pointer.x = -1000; pointer.y = -1000; }, { passive: true });
+      document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
     }
   }
 
